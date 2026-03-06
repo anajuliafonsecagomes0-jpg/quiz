@@ -6,23 +6,56 @@
 <style>
 
 body{
-font-family: Arial;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#6a11cb,#2575fc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+width:320px;
 text-align:center;
-background:#f2f2f2;
-padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+margin-top:0;
+}
+
+#progresso{
+font-size:14px;
+color:gray;
+margin-bottom:10px;
 }
 
 button{
 display:block;
-margin:10px auto;
-padding:10px;
+width:100%;
+margin:8px 0;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#2575fc;
+color:white;
 font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#1a5ad9;
 }
 
 #resultado{
-font-size:22px;
+font-size:18px;
 font-weight:bold;
-margin-top:20px;
+margin-top:15px;
 }
 
 </style>
@@ -31,7 +64,11 @@ margin-top:20px;
 
 <body>
 
+<div class="container">
+
 <h1>Quiz de Matemática</h1>
+
+<p id="progresso"></p>
 
 <p id="pergunta"></p>
 
@@ -39,19 +76,21 @@ margin-top:20px;
 
 <p id="resultado"></p>
 
+</div>
+
 <script>
 
 let perguntas = [
 
 {
-pergunta: "Quanto é 6² ?",
-opcoes: ["12","18","36","30"],
+pergunta: "Quanto é 7² ?",
+opcoes: ["14","21","49","42"],
 correta: 2
 },
 
 {
-pergunta: "Quanto é √81 ?",
-opcoes: ["7","8","9","6"],
+pergunta: "Quanto é √64 ?",
+opcoes: ["6","7","8","9"],
 correta: 2
 },
 
@@ -84,6 +123,9 @@ let p = perguntas[atual];
 
 document.getElementById("pergunta").innerText = p.pergunta;
 
+document.getElementById("progresso").innerText =
+"Pergunta " + (atual+1) + " de " + perguntas.length;
+
 let opcoesHTML = "";
 
 for(let i=0;i<p.opcoes.length;i++){
@@ -107,9 +149,26 @@ atual++;
 if(atual < perguntas.length){
 mostrarPergunta();
 }else{
-document.getElementById("pergunta").innerText = "Quiz finalizado!";
+
+document.getElementById("pergunta").innerText = "Resultado";
+
 document.getElementById("opcoes").innerHTML = "";
-document.getElementById("resultado").innerText = "Você acertou " + pontos + " de " + perguntas.length + " perguntas.";
+
+let mensagem = "";
+
+if(pontos <=2){
+mensagem = "Precisa estudar mais 📚";
+}
+else if(pontos <=4){
+mensagem = "Bom desempenho 👏";
+}
+else{
+mensagem = "Excelente! 🎉";
+}
+
+document.getElementById("resultado").innerText =
+"Você acertou " + pontos + " de " + perguntas.length + ". " + mensagem;
+
 }
 
 }
